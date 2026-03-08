@@ -1,0 +1,37 @@
+{
+  "rule_id": "APEX-009",
+  "name": "Suspicious Scheduled Task Creation",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": ["schtasks.exe", "svchost.exe", "powershell.exe"],
+    "command_line": ["*/create*", "*/c *", "*scheduled*", "*task*"],
+    "exclude_processes": []
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1053.005",
+    "technique_name": "Scheduled Task",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003"
+  },
+  
+  "severity": {
+    "base_score": 800,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A scheduled task was created using schtasks.exe.",
+    "why_dangerous": "Attackers create scheduled tasks to maintain persistence and execute malicious code at specified intervals.",
+    "attacker_goal": "Establish persistence mechanism that survives reboots.",
+    "false_positives": "Legitimate software installations and administrative scripts create scheduled tasks. Review the task action and trigger."
+  },
+  
+  "remediation": {
+    "immediate": "Review the created task. Delete if malicious. Check the task action for suspicious executables.",
+    "investigation": "Identify the parent process. Check for related persistence mechanisms."
+  }
+}

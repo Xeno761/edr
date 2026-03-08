@@ -1,0 +1,41 @@
+{
+  "rule_id": "APEX-012",
+  "name": "Suspicious PowerShell Execution",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": "powershell.exe",
+    "command_line": ["*downloadstring*", "*downloadfile*", "*iex*", "*invoke-expression*", "*webclient*", "*hidden*", "-w hidden*", "-windowstyle hidden*", "*enc*", "*bypass*"],
+    "exclude_processes": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "C:\\Program Files\\*\\powershell.exe",
+      "C:\\Program Files (x86)\\*\\powershell.exe"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "tactic_id": "TA0002"
+  },
+  
+  "severity": {
+    "base_score": 750,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "PowerShell executed with suspicious parameters commonly used by attackers.",
+    "why_dangersous": "Attackers use PowerShell with parameters like -enc, -hidden, or download cradles to execute malicious code stealthily.",
+    "attacker_goal": "Execute malicious code, download payloads, or establish C2 channels.",
+    "false_positives": "Some legitimate administrative scripts may use these parameters. Verify the source and parent process."
+  },
+  
+  "remediation": {
+    "immediate": "Kill the PowerShell process. Block the execution if malicious.",
+    "investigation": "Decode the command. Check for network connections. Review parent process."
+  }
+}

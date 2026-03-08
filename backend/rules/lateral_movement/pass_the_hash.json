@@ -1,0 +1,36 @@
+{
+  "rule_id": "APEX-010",
+  "name": "Pass-the-Hash / Remote Authentication Attempt",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": "net.exe",
+    "command_line": ["*use*\\\\*", "*use * /user:*"]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1550.002",
+    "technique_name": "Pass the Hash",
+    "tactic": "Lateral Movement",
+    "tactic_id": "TA0008"
+  },
+  
+  "severity": {
+    "base_score": 850,
+    "confidence": "medium"
+  },
+  
+  "explanation": {
+    "what": "net.exe was used to connect to a remote share, potentially using stolen credentials.",
+    "why_dangerous": "Attackers use net use commands with stolen credentials (pass-the-hash) to move laterally across the network.",
+    "attacker_goal": "Access remote systems using stolen credentials for lateral movement.",
+    "false_positives": "Legitimate network share access by administrators. Verify the target host and credentials used."
+  },
+  
+  "remediation": {
+    "immediate": "Block the connection. Investigate the source credentials. Check for credential dumping activity.",
+    "investigation": "Review authentication logs. Check for LSASS access preceding this event. Identify all accessed systems."
+  }
+}

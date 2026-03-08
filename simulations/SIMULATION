@@ -1,0 +1,84 @@
+# APEX-EDR Simulation Index
+
+## MITRE ATT&CK Technique → Simulation Mapping
+
+| Technique ID | Technique Name | Simulation Script | Category |
+|--------------|----------------|-------------------|----------|
+| **T1059.001** | PowerShell | `T1059.001-powershell_encoded.ps1` | Execution |
+| **T1059** | Command & Script Interpreter | `T1059.001-powershell_encoded.ps1` | Execution |
+| **T1047** | Windows Management Instrumentation | `T1047-wmi_execution.ps1` | Execution |
+| **T1547.001** | Registry Run Keys | `T1547.001-registry_persistence.py` | Persistence |
+| **T1053.005** | Scheduled Task | `T1053.005-scheduled_task.ps1` | Persistence |
+| **T1134** | Access Token Manipulation | `T1053.005-scheduled_task.ps1` | Privilege Escalation |
+| **T1003.001** | LSASS Access | `T1003.001-lsass_access.py` | Credential Access |
+| **T1003.002** | SAM Database | `T1003.001-lsass_access.py` | Credential Access |
+| **T1562.001** | Disable Security Tools | `T1562.001-disable_defenses.ps1` | Defense Evasion |
+| **T1055** | Process Injection | `T1055-process_injection.py` | Defense Evasion |
+| **T1033** | System Owner Discovery | `T1033-system_discovery.py` | Discovery |
+| **T1082** | System Information Discovery | `T1033-system_discovery.py` | Discovery |
+| **T1550.002** | Pass the Hash | `T1550.002-pass_the_hash.py` | Lateral Movement |
+| **T1071.001** | Application Layer Protocol | `T1071.001-c2_connection.py` | Command & Control |
+
+---
+
+## Demo Scripts (Multi-Technique)
+
+| Script | Techniques Demonstrated | Purpose |
+|--------|----------------------|---------|
+| `DEMO-killchain_basic.ps1` | T1059.001 → T1033 | Simple kill chain |
+| `DEMO-full_attack_chain.ps1` | T1059.001 → T1003 → T1071 | Full APT chain |
+| `DEMO-ransomware.ps1` | T1059.001 → T1047 → T1547 → T1071 | Ransomware simulation |
+
+---
+
+## Quick Demo Commands
+
+```powershell
+# Quick 30-second demo
+.\simulations\DEMO-killchain_basic.ps1
+
+# Full APT simulation (recommended)
+.\simulations\DEMO-full_attack_chain.ps1
+
+# Ransomware demo
+.\simulations\DEMO-ransomware.ps1
+
+# Individual technique demos
+.\simulations\T1059.001-powershell_encoded.ps1
+python .\simulations\T1003.001-lsass_access.py
+```
+
+---
+
+## Technique Coverage
+
+| MITRE Tactic | Techniques Covered | Scripts |
+|--------------|-------------------|---------|
+| Execution | T1059.001, T1047 | 2 |
+| Persistence | T1547.001, T1053.005 | 2 |
+| Privilege Escalation | T1134 | 1 |
+| Credential Access | T1003.001, T1003.002 | 1 |
+| Defense Evasion | T1562.001, T1055 | 2 |
+| Discovery | T1033, T1082 | 1 |
+| Lateral Movement | T1550.002 | 1 |
+| Command & Control | T1071.001 | 1 |
+
+**Total: 13 techniques across 8 tactics**
+
+---
+
+## Simulation Execution Order (For Presentations)
+
+1. **Reset Database** - Click "Reset DB" button in UI
+2. **Run Basic Kill Chain** - Shows simple detection
+3. **Run Full Attack Chain** - Shows multi-stage attack
+4. **Run Ransomware** - Shows complex attack pattern
+5. **Run Individual Techniques** - Deep-dive into specific detections
+
+## Expected Visual Results
+
+| After Running | Dashboard Shows |
+|--------------|-----------------|
+| DEMO-killchain_basic.ps1 | 2 alerts, 1 small kill chain |
+| DEMO-full_attack_chain.ps1 | 5+ alerts, full kill chain, matrix update |
+| DEMO-ransomware.ps1 | 6+ alerts, critical severity, complex chain |

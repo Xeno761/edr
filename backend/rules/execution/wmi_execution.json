@@ -1,0 +1,36 @@
+{
+  "rule_id": "APEX-005",
+  "name": "WMI Remote Process Execution",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "parent_process_name": ["wmiprvse.exe", "powershell.exe", "cmd.exe"],
+    "exclude_processes": []
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1047",
+    "technique_name": "Windows Management Instrumentation",
+    "tactic": "Execution",
+    "tactic_id": "TA0002"
+  },
+  
+  "severity": {
+    "base_score": 900,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process was spawned by WMI Provider Host (WmiPrvSE.exe), indicating WMI-based execution.",
+    "why_dangerous": "Attackers use WMI for stealthy execution and lateral movement across the network. WMI commands can bypass traditional monitoring.",
+    "attacker_goal": "Execute commands remotely, move laterally to other systems, or run malicious scripts.",
+    "false_positives": "Legitimate system administration scripts and enterprise management tools use WMI. Verify the command line and source."
+  },
+  
+  "remediation": {
+    "immediate": "Review WMI command history. Check for remote connections. Isolate affected endpoints.",
+    "investigation": "Identify the WMI command source. Review authentication logs for lateral movement indicators."
+  }
+}

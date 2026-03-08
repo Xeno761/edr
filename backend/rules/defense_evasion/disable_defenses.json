@@ -1,0 +1,51 @@
+{
+  "rule_id": "APEX-008",
+  "name": "Security Tool Tampering",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 13,
+    "target_object": [
+      "*\\Windows Defender\\*",
+      "*\\Microsoft\\Windows Defender\\*",
+      "*DisableAntiSpyware*",
+      "*DisableRealtimeMonitoring*"
+    ],
+    "exclude_processes": [
+      "C:\\ProgramData\\Microsoft\\Windows Defender\\*",
+      "C:\\Program Files\\Windows Defender\\*",
+      "C:\\Program Files\\Windows Defender Advanced Threat Protection\\*",
+      "C:\\Program Files (x86)\\Windows Defender\\*",
+      "C:\\Windows\\System32\\MsMpEng.exe",
+      "C:\\Windows\\System32\\NisSrv.exe",
+      "C:\\Windows\\System32\\MpDefendCore.exe",
+      "C:\\Windows\\System32\\SecurityHealthService.exe",
+      "C:\\Windows\\System32\\SecurityHealthSystray.exe"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1562.001",
+    "technique_name": "Disable or Modify Tools",
+    "tactic": "Defense Evasion",
+    "tactic_id": "TA0005"
+  },
+  
+  "severity": {
+    "base_score": 900,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process modified Windows Defender settings in the registry.",
+    "why_dangerous": "Attackers disable security tools to avoid detection while executing malicious payloads.",
+    "attacker_goal": "Disable endpoint protection to run malware undetected.",
+    "false_positives": "Legitimate administrative scripts may modify these settings. Verify the source and context."
+  },
+  
+  "remediation": {
+    "immediate": "Re-enable Windows Defender. Kill suspicious process. Scan system for malware.",
+    "investigation": "Identify how the process gained admin rights. Check for other defense evasion techniques."
+  }
+}

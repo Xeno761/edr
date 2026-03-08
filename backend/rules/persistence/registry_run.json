@@ -1,0 +1,42 @@
+{
+  "rule_id": "APEX-004",
+  "name": "Suspicious Registry Run Key Modification",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 13,
+    "target_object": [
+      "*\\Microsoft\\Windows\\CurrentVersion\\Run*",
+      "*\\Microsoft\\Windows\\CurrentVersion\\RunOnce*"
+    ],
+    "exclude_processes": [
+      "C:\\Windows\\System32\\msiexec.exe",
+      "C:\\Windows\\System32\\svchost.exe"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1547.001",
+    "technique_name": "Registry Run Keys / Startup Folder",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003"
+  },
+  
+  "severity": {
+    "base_score": 850,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process modified registry Run or RunOnce keys, which execute programs at user logon.",
+    "why_dangerous": "Attackers use these keys to maintain persistence and ensure their malware runs automatically after system reboot.",
+    "attacker_goal": "Establish persistence to survive reboots and continue access.",
+    "false_positives": "Many legitimate applications add Run keys during installation. Verify the target executable and parent process."
+  },
+  
+  "remediation": {
+    "immediate": "Review the added registry value. Delete if malicious. Check the target executable for IOCs.",
+    "investigation": "Identify when the key was added. Correlate with other suspicious activity (PowerShell, network connections)."
+  }
+}

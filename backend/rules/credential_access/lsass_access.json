@@ -1,0 +1,107 @@
+{
+  "rule_id": "APEX-001",
+  "name": "LSASS Memory Access (Credential Dumping)",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 10,
+    "target_image": "*\\lsass.exe",
+    "granted_access": [
+      "0x1010", "0x1410", "0x1438", "0x143a",
+      "0x1fffff", "0x1f3fff", "0x40", "0x400",
+      "0x0410", "0x0040"
+    ],
+    "exclude_processes": [
+      "C:\\Windows\\System32\\svchost.exe",
+      "C:\\Windows\\System32\\csrss.exe",
+      "C:\\Windows\\System32\\services.exe",
+      "C:\\Windows\\System32\\wininit.exe",
+      "C:\\Windows\\System32\\winlogon.exe",
+      "C:\\Windows\\System32\\lsass.exe",
+      "C:\\Windows\\System32\\lsm.exe",
+      "C:\\Windows\\System32\\taskmgr.exe",
+      "C:\\Windows\\System32\\msiexec.exe",
+      "C:\\Windows\\System32\\WerFault.exe",
+      "C:\\Windows\\System32\\WerFaultSecure.exe",
+      "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+      "C:\\Windows\\System32\\audiodg.exe",
+      "C:\\Windows\\System32\\spoolsv.exe",
+      "C:\\Windows\\System32\\SearchIndexer.exe",
+      "C:\\Windows\\System32\\SearchProtocolHost.exe",
+      "C:\\Windows\\System32\\dllhost.exe",
+      "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "C:\\Windows\\System32\\SecurityHealthService.exe",
+      "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+      "C:\\Windows\\System32\\MsMpEng.exe",
+      "C:\\Windows\\System32\\NisSrv.exe",
+      "C:\\Windows\\System32\\smartscreen.exe",
+      "C:\\Windows\\System32\\SgrmBroker.exe",
+      "C:\\Windows\\System32\\backgroundTaskHost.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\dwm.exe",
+      "C:\\Windows\\System32\\fontdrvhost.exe",
+      "C:\\Windows\\System32\\LogonUI.exe",
+      "C:\\Windows\\System32\\userinit.exe",
+      "C:\\Windows\\System32\\ctfmon.exe",
+      "C:\\Windows\\System32\\sihost.exe",
+      "C:\\Windows\\System32\\taskhostw.exe",
+      "C:\\Windows\\System32\\explorer.exe",
+      "C:\\Windows\\System32\\ShellExperienceHost.exe",
+      "C:\\Windows\\System32\\StartMenuExperienceHost.exe",
+      "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+      "C:\\Windows\\System32\\SystemSettingsBroker.exe",
+      "C:\\Windows\\System32\\SystemSettings.exe",
+      "C:\\Windows\\System32\\SettingSyncHost.exe",
+      "C:\\Windows\\System32\\UserOOBEBroker.exe",
+      "C:\\Windows\\System32\\wuauclt.exe",
+      "C:\\Windows\\System32\\UsoClient.exe",
+      "C:\\Windows\\System32\\TiWorker.exe",
+      "C:\\Windows\\System32\\TrustedInstaller.exe",
+      "C:\\Windows\\System32\\GameBarPresenceWriter.exe",
+      "C:\\Windows\\System32\\wermgr.exe",
+      "C:\\Windows\\System32\\DeviceCensus.exe",
+      "C:\\Windows\\System32\\CompatTelRunner.exe",
+      "C:\\Windows\\System32\\wscsvc.exe",
+      "C:\\Windows\\System32\\wscntfy.exe",
+      "C:\\Windows\\System32\\WUDFHost.exe",
+      "C:\\Windows\\System32\\omadmclient.exe",
+      "C:\\Windows\\System32\\dmclient.exe",
+      "C:\\Windows\\System32\\mdmpostprocessevaluator.exe",
+      "C:\\Windows\\System32\\mdmagent.exe",
+      "C:\\Windows\\System32\\mdmappinstaller.exe",
+      "C:\\Windows\\System32\\mdmdiagnosticstool.exe",
+      "C:\\Windows\\SystemApps\\*",
+      "C:\\Program Files\\WindowsApps\\*",
+      "C:\\Windows\\ImmersiveControlPanel\\*",
+      "C:\\Program Files\\Windows Defender\\*",
+      "C:\\Program Files\\Windows Defender Advanced Threat Protection\\*",
+      "C:\\Program Files (x86)\\Windows Defender\\*",
+      "C:\\ProgramData\\Microsoft\\Windows Defender\\*"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1003.001",
+    "technique_name": "LSASS Memory",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006"
+  },
+  
+  "severity": {
+    "base_score": 950,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A non-system process accessed LSASS (Local Security Authority Subsystem) memory with read permissions.",
+    "why_dangerous": "LSASS stores sensitive credentials (passwords, NTLM hashes, Kerberos tickets). Attackers dump this memory to extract credentials for lateral movement.",
+    "attacker_goal": "Credential theft for privilege escalation or lateral movement.",
+    "false_positives": "Some legitimate security tools (antivirus, monitoring agents) may access LSASS. Review the source process."
+  },
+  
+  "remediation": {
+    "immediate": "Isolate the endpoint. Kill the suspicious process. Reset credentials for affected users.",
+    "investigation": "Review parent process. Check for related network connections. Examine scheduled tasks or registry Run keys."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "rule_id": "APEX-007",
+  "name": "SAM Registry Access",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 13,
+    "target_object": ["*\\SAM\\SAM\\Domains\\Account*"],
+    "exclude_processes": [
+      "C:\\Windows\\System32\\lsass.exe",
+      "C:\\Windows\\System32\\svchost.exe"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1003.002",
+    "technique_name": "Security Account Manager",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006"
+  },
+  
+  "severity": {
+    "base_score": 900,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process accessed the SAM (Security Account Manager) registry hive.",
+    "why_dangerous": "The SAM database stores Windows password hashes. Attackers extract these hashes to crack passwords offline.",
+    "attacker_goal": "Extract password hashes for offline cracking or pass-the-hash attacks.",
+    "false_positives": "System maintenance tools may legitimately access SAM. Verify the source process."
+  },
+  
+  "remediation": {
+    "immediate": "Isolate endpoint. Identify and kill suspicious process. Force password resets.",
+    "investigation": "Check for related credential dumping activity. Review authentication logs."
+  }
+}

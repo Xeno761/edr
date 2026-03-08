@@ -1,0 +1,36 @@
+{
+  "rule_id": "APEX-011",
+  "name": "System Discovery via Built-in Tools",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": ["whoami.exe", "ipconfig.exe", "net.exe", "nbtstat.exe", "nslookup.exe", "hostname.exe", "ver.exe", "systeminfo.exe"],
+    "exclude_processes": []
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1033",
+    "technique_name": "System Owner/User Discovery",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007"
+  },
+  
+  "severity": {
+    "base_score": 550,
+    "confidence": "medium"
+  },
+  
+  "explanation": {
+    "what": "whoami.exe was executed to enumerate the current user context.",
+    "why_dangerous": "Attackers run whoami to understand their privilege level and plan privilege escalation or lateral movement.",
+    "attacker_goal": "Identify current user privileges and system context for further attack planning.",
+    "false_positives": "Administrators and scripts commonly run whoami. Correlate with other suspicious activity."
+  },
+  
+  "remediation": {
+    "immediate": "Correlate with other suspicious events. Investigate the parent process.",
+    "investigation": "Check for privilege escalation attempts following this event. Review the full process tree."
+  }
+}

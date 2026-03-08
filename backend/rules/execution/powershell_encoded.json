@@ -1,0 +1,37 @@
+{
+  "rule_id": "APEX-002",
+  "name": "Encoded PowerShell Command Execution",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": "powershell.exe",
+    "command_line": ["*-enc*", "*-encodedcommand*", "*-e *", "*-e$", "*bypass*", "*executionpolicy*"],
+    "exclude_processes": []
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "tactic_id": "TA0002"
+  },
+  
+  "severity": {
+    "base_score": 850,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "PowerShell was executed with base64-encoded commands (-EncodedCommand or -enc flag).",
+    "why_dangerous": "Attackers encode commands to evade signature-based detection and hide malicious payloads. Legitimate scripts rarely use encoding.",
+    "attacker_goal": "Execute malicious code while bypassing static analysis and antivirus.",
+    "false_positives": "Some enterprise deployment scripts may use encoding for complex parameter passing. Verify the source and parent process."
+  },
+  
+  "remediation": {
+    "immediate": "Decode the Base64 string. Block execution if malicious. Kill the PowerShell process.",
+    "investigation": "Check parent process. Review network connections made during/after execution. Search for similar command lines across other endpoints."
+  }
+}

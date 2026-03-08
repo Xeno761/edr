@@ -1,0 +1,74 @@
+{
+  "rule_id": "APEX-006",
+  "name": "Suspicious Outbound Network Connection",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 3,
+    "exclude_processes": [
+      "C:\\Windows\\System32\\svchost.exe",
+      "C:\\Windows\\System32\\services.exe",
+      "C:\\Windows\\System32\\lsass.exe",
+      "C:\\Windows\\System32\\wuauclt.exe",
+      "C:\\Windows\\System32\\UsoClient.exe",
+      "C:\\Windows\\System32\\MsMpEng.exe",
+      "C:\\Windows\\System32\\NisSrv.exe",
+      "C:\\Windows\\System32\\SearchIndexer.exe",
+      "C:\\Windows\\System32\\backgroundTaskHost.exe",
+      "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "C:\\Windows\\System32\\smartscreen.exe",
+      "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+      "C:\\Windows\\System32\\dllhost.exe",
+      "C:\\Windows\\System32\\spoolsv.exe",
+      "C:\\Windows\\System32\\audiodg.exe",
+      "C:\\Windows\\System32\\conhost.exe",
+      "C:\\Windows\\System32\\dwm.exe",
+      "C:\\Windows\\System32\\explorer.exe",
+      "C:\\Windows\\System32\\taskhostw.exe",
+      "C:\\Windows\\System32\\sihost.exe",
+      "C:\\Windows\\System32\\ctfmon.exe",
+      "C:\\Windows\\System32\\CompatTelRunner.exe",
+      "C:\\Windows\\System32\\DeviceCensus.exe",
+      "C:\\Windows\\System32\\wscsvc.exe",
+      "C:\\Windows\\System32\\WUDFHost.exe",
+      "C:\\Windows\\System32\\TiWorker.exe",
+      "C:\\Windows\\System32\\TrustedInstaller.exe",
+      "C:\\Windows\\System32\\wermgr.exe",
+      "C:\\Windows\\System32\\WerFault.exe",
+      "C:\\Windows\\System32\\SecurityHealthService.exe",
+      "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+      "C:\\Windows\\System32\\SgrmBroker.exe",
+      "C:\\Windows\\System32\\omadmclient.exe",
+      "C:\\Windows\\System32\\dmclient.exe",
+      "C:\\Windows\\SystemApps\\*",
+      "C:\\Program Files\\WindowsApps\\*",
+      "C:\\Program Files\\Windows Defender\\*",
+      "C:\\Program Files\\Windows Defender Advanced Threat Protection\\*"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1071.001",
+    "technique_name": "Web Protocols",
+    "tactic": "Command and Control",
+    "tactic_id": "TA0011"
+  },
+  
+  "severity": {
+    "base_score": 850,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process established an outbound network connection to an external host.",
+    "why_dangerous": "Malware uses network connections to communicate with command-and-control (C2) servers to receive instructions, exfiltrate data, or download additional payloads.",
+    "attacker_goal": "Establish C2 channel for remote control, data exfiltration, or payload delivery.",
+    "false_positives": "Many legitimate applications make network connections. Review the destination IP/hostname and the source process."
+  },
+  
+  "remediation": {
+    "immediate": "Block the destination IP/hostname at the firewall. Kill the suspicious process. Isolate the endpoint.",
+    "investigation": "Analyze the destination. Check for data exfiltration. Review process parent chain and recent file activity."
+  }
+}

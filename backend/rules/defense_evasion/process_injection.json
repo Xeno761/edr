@@ -1,0 +1,49 @@
+{
+  "rule_id": "APEX-003",
+  "name": "CreateRemoteThread API Call (Process Injection)",
+  "version": "2.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 8,
+    "exclude_processes": [
+      "C:\\Windows\\System32\\svchost.exe",
+      "C:\\Windows\\System32\\csrss.exe",
+      "C:\\Windows\\System32\\wininit.exe",
+      "C:\\Windows\\System32\\services.exe",
+      "C:\\Windows\\System32\\lsass.exe",
+      "C:\\Windows\\System32\\lsm.exe",
+      "C:\\Windows\\System32\\winlogon.exe",
+      "C:\\Windows\\System32\\dwm.exe",
+      "C:\\Windows\\System32\\fontdrvhost.exe",
+      "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "C:\\Windows\\System32\\SearchIndexer.exe",
+      "C:\\Windows\\System32\\audiodg.exe",
+      "C:\\Windows\\System32\\conhost.exe"
+    ]
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1055",
+    "technique_name": "Process Injection",
+    "tactic": "Defense Evasion",
+    "tactic_id": "TA0005"
+  },
+  
+  "severity": {
+    "base_score": 950,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "A process used CreateRemoteThread API to inject code into another process.",
+    "why_dangerous": "Process injection allows malware to execute code in the context of legitimate processes, evading detection and gaining elevated privileges.",
+    "attacker_goal": "Hide malicious activity, evade defenses, escalate privileges, or access sensitive memory.",
+    "false_positives": "Debugging tools, security software, and some legitimate applications use this API. Validate the source process."
+  },
+  
+  "remediation": {
+    "immediate": "Suspend the source and target processes. Dump memory for analysis. Isolate endpoint.",
+    "investigation": "Identify the injected code. Check target process for malicious behavior. Review recent file creations/modifications."
+  }
+}

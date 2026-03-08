@@ -1,0 +1,58 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+
+    <!-- EVENT ID 1 : PROCESS CREATE - Log ALL -->
+    <ProcessCreate onmatch="include"></ProcessCreate>
+
+    <!-- EVENT ID 3 : NETWORK CONNECTION - Log ALL -->
+    <NetworkConnect onmatch="include"></NetworkConnect>
+
+    <!-- EVENT ID 5 : PROCESS TERMINATE -->
+    <ProcessTerminate onmatch="include"></ProcessTerminate>
+
+    <!-- EVENT ID 7 : IMAGE LOAD - Log suspicious DLLs -->
+    <ImageLoad onmatch="include">
+      <ImageLoaded condition="contains">samlib.dll</ImageLoaded>
+      <ImageLoaded condition="contains">vaultcli.dll</ImageLoaded>
+      <ImageLoaded condition="contains">wdigest.dll</ImageLoaded>
+      <ImageLoaded condition="contains">dpapi.dll</ImageLoaded>
+      <ImageLoaded condition="contains">cryptdll.dll</ImageLoaded>
+    </ImageLoad>
+
+    <!-- EVENT ID 8 : CREATE REMOTE THREAD - Log ALL -->
+    <CreateRemoteThread onmatch="include"></CreateRemoteThread>
+
+    <!-- EVENT ID 10 : PROCESS ACCESS - Log LSASS and SAM -->
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">lsass.exe</TargetImage>
+      <TargetImage condition="end with">samsrv.dll</TargetImage>
+    </ProcessAccess>
+
+    <!-- EVENT ID 11 : FILE CREATE -->
+    <FileCreate onmatch="include">
+      <TargetFilename condition="end with">.exe</TargetFilename>
+      <TargetFilename condition="end with">.dll</TargetFilename>
+      <TargetFilename condition="end with">.ps1</TargetFilename>
+      <TargetFilename condition="end with">.bat</TargetFilename>
+      <TargetFilename condition="end with">.vbs</TargetFilename>
+      <TargetFilename condition="end with">.js</TargetFilename>
+      <TargetFilename condition="end with">.hta</TargetFilename>
+    </FileCreate>
+
+    <!-- EVENT ID 12/13 : REGISTRY EVENTS -->
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      <TargetObject condition="contains">Windows Defender</TargetObject>
+      <TargetObject condition="contains">DisableAntiSpyware</TargetObject>
+      <TargetObject condition="contains">DisableRealtimeMonitoring</TargetObject>
+      <TargetObject condition="contains">\SAM\SAM\Domains\Account</TargetObject>
+      <TargetObject condition="contains">\Schedule\TaskCache\Tasks</TargetObject>
+      <TargetObject condition="contains">\CurrentControlSet\Services</TargetObject>
+    </RegistryEvent>
+
+    <!-- EVENT ID 22 : DNS QUERY - Log ALL -->
+    <DnsQuery onmatch="include"></DnsQuery>
+
+  </EventFiltering>
+</Sysmon>

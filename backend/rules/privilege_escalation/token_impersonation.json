@@ -1,0 +1,36 @@
+{
+  "rule_id": "APEX-012",
+  "name": "Token Impersonation via RunAs",
+  "version": "1.0",
+  "enabled": true,
+  
+  "conditions": {
+    "event_id": 1,
+    "process_name": "runas.exe",
+    "exclude_processes": []
+  },
+  
+  "attack_metadata": {
+    "technique_id": "T1134.001",
+    "technique_name": "Token Impersonation/Theft",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004"
+  },
+  
+  "severity": {
+    "base_score": 750,
+    "confidence": "high"
+  },
+  
+  "explanation": {
+    "what": "runas.exe was executed to run a process under a different user context.",
+    "why_dangerous": "Attackers use runas to escalate privileges or impersonate other users, especially after credential theft.",
+    "attacker_goal": "Escalate privileges or impersonate a higher-privileged user.",
+    "false_positives": "Legitimate administrative use of runas. Verify the target user and command."
+  },
+  
+  "remediation": {
+    "immediate": "Investigate the target user account. Check for credential theft preceding this event.",
+    "investigation": "Review the full process tree. Check for LSASS access or credential dumping activity."
+  }
+}
